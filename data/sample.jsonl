@@ -1,0 +1,5 @@
+{"instruction": "What is RAG?", "output": "RAG grounds an LLM answer in retrieved documents, reducing hallucination by citing sources."}
+{"instruction": "Why use evals?", "output": "Evals turn model quality into a pass or fail gate that blocks regressions in CI."}
+{"instruction": "What is a refusal path?", "output": "A refusal path declines when retrieval confidence is low instead of guessing."}
+{"instruction": "Explain LoRA briefly.", "output": "LoRA fine-tunes a model by training small low-rank adapters instead of all the weights."}
+{"instruction": "What is an agent harness?", "output": "A harness wraps a model loop with typed tools, approval gates, traces and evals."}

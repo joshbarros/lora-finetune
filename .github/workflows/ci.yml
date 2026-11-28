@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv run --with ruff ruff check .
+      - run: |
+          uv run python -c "
+          from app.prep import load, to_chat, split
+          from app.eval import score_records
+          rows = load('data/sample.jsonl')
+          assert len(rows) == 5, rows
+          chat = to_chat(rows)
+          assert all(len(c['messages']) == 3 for c in chat)
+          tr, ev = split(rows)
+          assert len(tr) == 4 and len(ev) == 1
+          res = score_records([{'expected': 'rag cites sources', 'actual': 'rag cites sources'}])
+          assert res['pass_rate'] == 1.0, res
+          print('lora-finetune ok:', len(rows), 'rows, prep+eval pass')
+          "

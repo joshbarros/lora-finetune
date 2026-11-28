@@ -1,0 +1,7 @@
+Metadata-Version: 2.4
+Name: lora-finetune
+Version: 0.1.0
+Summary: LoRA fine-tuning recipe: data prep, training script and eval. Training needs a GPU; CI tests prep + eval.
+Requires-Python: >=3.11
+License-File: LICENSE
+Dynamic: license-file
